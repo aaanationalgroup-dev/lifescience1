@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Science Regent Exam Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+        .controls select, .controls button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .controls button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+        .question-block {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+        .options-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .options-list li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .correct-answer {
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .explanation {
+            border-left: 4px solid #ffc107;
+            padding-left: 10px;
+            background-color: #fff9e6;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #ddd;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Life Science Regent Exam Review</h1>
+    </header>
+
+    <div class="controls">
+        <select id="voice-select"></select>
+        <button onclick="readContent()">Read Content</button>
+    </div>
+
+    <script>
+        const contentContainer = document.querySelector('.container');
+        const voiceSelect = document.getElementById('voice-select');
+        let synth = window.speechSynthesis;
+        let voices = [];
+
+        function populateVoiceList() {
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            voices.forEach(voice => {
+                const option = document.createElement('option');
+                option.textContent = voice.name + ' (' + voice.lang + ')';
+                option.setAttribute('data-name', voice.name);
+                voiceSelect.appendChild(option);
+            });
+        }
+
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        }
+
+        function readContent() {
+            if (synth.speaking) {
+                synth.cancel();
+                return;
+            }
+
+            const allContent = Array.from(contentContainer.querySelectorAll('.question-block')).map(block => {
+                // Strip LaTeX delimiters for clean reading, but keep content
+                let content = block.innerText.replace(/\$\$|\$/g, ''); 
+                return content;
+            }).join(' ');
+
+            const utterThis = new SpeechSynthesisUtterance(allContent);
+            
+            const selectedOption = voiceSelect.selectedOptions[0];
+            const voiceName = selectedOption.getAttribute('data-name');
+            utterThis.voice = voices.find(voice => voice.name === voiceName);
+            
+            utterThis.pitch = 1;
+            utterThis.rate = 1;
+            synth.speak(utterThis);
+        }
+    </script>
+    
+    <div id="questions-container">
+        <div class="question-block">
+            <div class="question-text">1. An ecosystem that has almost the same number and type of organisms for many years is exhibiting</div>
+            <ul class="options-list">
+                <li>(1) feedback</li>
+                <li>(2) global instability</li>
+                <li>(3) environmental change</li>
+                <li>(4) equilibrium</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) equilibrium</div>
+            <div class="explanation">In biology and ecology, **equilibrium** refers to a state of balance in an ecosystem where the number and types of organisms remain relatively stable over time.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">2. Which system is correctly paired with its function?</div>
+            <ul class="options-list">
+                <li>(1) immune system—intake and distribution of oxygen to cells of the body</li>
+                <li>(2) excretory system—remove potentially dangerous materials from the body</li>
+                <li>(3) digestive system—transport energy-rich molecules to cells</li>
+                <li>(4) circulatory system—produce building blocks of complex compounds</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) excretory system—remove potentially dangerous materials from the body</div>
+            <div class="explanation">The **excretory system** (including kidneys, skin, and lungs) removes metabolic wastes and excess substances, which could be harmful if allowed to accumulate, from the body. 
+
+[Image of the Human Excretory System]
+</div>
+        </div>
+
+        <hr>
+        
+        <div class="question-block">
+            <div class="question-text">3. Which statement concerning the reproductive cells in the diagram below is correct? (Diagram shows sperm cells)</div>
+            <ul class="options-list">
+                <li>(1) The cells are produced by mitosis and contain all the genetic information of the father.</li>
+                <li>(2) If one of these cells fertilizes an egg, the offspring will be identical to the father.</li>
+                <li>(3) Each of these cells contains only half the genetic information necessary for the formation of an offspring.</li>
+                <li>(4) An egg fertilized by one of these cells will develop into a female with the same characteristics as the mother.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) Each of these cells contains only half the genetic information necessary for the formation of an offspring.</div>
+            <div class="explanation">The diagram shows sperm cells, which are **gametes** (sex cells) produced by **meiosis**. Gametes are haploid, meaning they contain half the normal number of chromosomes. The full genetic complement is restored during fertilization. 
+
+[Image of Sperm cells and Meiosis]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">4. Which set of functions is directly controlled by the cell membrane?</div>
+            <ul class="options-list">
+                <li>(1) protein synthesis, respiration, digestion of food molecules</li>
+                <li>(2) active transport, recognition of chemical messages, protection</li>
+                <li>(3) enzyme production, elimination of large molecules, duplication of DNA codes</li>
+                <li>(4) release of ATP molecules, regulation of cell reproduction, food production</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) active transport, recognition of chemical messages, protection</div>
+            <div class="explanation">The **cell membrane** regulates what enters and leaves the cell (**active transport**). It has receptor molecules for signaling (**recognition of chemical messages**). It also acts as a boundary (**protection**). </div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">5. When a new viral infection appears in a population, scientists usually try to develop a vaccine against the virus. Which substances would most likely be contained in the new vaccine?</div>
+            <ul class="options-list">
+                <li>(1) live bacteria that ingest viruses</li>
+                <li>(2) white blood cells from an infected individual</li>
+                <li>(3) weakened viruses associated with the infection</li>
+                <li>(4) a variety of microbes that will attack the virus</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) weakened viruses associated with the infection</div>
+            <div class="explanation">A **vaccine** stimulates the immune system using a non-disease-causing form of the pathogen, such as a **weakened (attenuated) virus** or viral proteins, to build immunity. </div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">6. The human heart and lungs contain cells that</div>
+            <ul class="options-list">
+                <li>(1) produce a hormone involved in respiration</li>
+                <li>(2) have the same genetic information but perform different specialized functions</li>
+                <li>(3) use one part of the genetic code to synthesize all enzymes needed by the cell</li>
+                <li>(4) contain different numbers of DNA molecules</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) have the same genetic information but perform different specialized functions</div>
+            <div class="explanation">Almost all somatic cells in an organism contain the **same complete set of genetic information ($\text{DNA}$)**. They perform different functions due to **differentiation**, where specific genes are expressed in specific cells.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">7. The diversity of organisms present on Earth is the result of</div>
+            <ul class="options-list">
+                <li>(1) ecosystem stability</li>
+                <li>(2) homeostasis</li>
+                <li>(3) natural selection</li>
+                <li>(4) direct harvesting</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) natural selection</div>
+            <div class="explanation">**Natural selection** is the main mechanism of evolution, driving the accumulation of beneficial adaptations over time, which results in the **diversity of organisms (biodiversity)** on Earth.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">8. Some stages in the development of an organism are represented in the diagram below. (Stages 1-7 show development from a single cell to an embryo). Which levels of biological organization do stages 2 and 7 have in common?</div>
+            <ul class="options-list">
+                <li>(1) cells and organs</li>
+                <li>(2) cells and tissues</li>
+                <li>(3) tissues and organelles</li>
+                <li>(4) organelles and cells</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) organelles and cells</div>
+            <div class="explanation">All living things, from early cleavage stage (2) to complex organ stage (7), are fundamentally composed of **cells** that contain **organelles**.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">9. Plants in species A cannot fight most fungal infections. Plants in species B make a protein that kills many fungi. One possible way for humans to produce species A plants with the ability to synthesize this protein would be to</div>
+            <ul class="options-list">
+                <li>(1) mutate fungal DNA and introduce the mutated DNA into species B using a virus</li>
+                <li>(2) add DNA from species B into the soil around species A</li>
+                <li>(3) insert the gene for the protein from species B into a chromosome in species A</li>
+                <li>(4) cross species A and a fungus to stimulate the synthesis of this protein</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) insert the gene for the protein from species B into a chromosome in species A</div>
+            <div class="explanation">This technique is **genetic engineering**. It involves identifying the specific gene ($\text{DNA}$ segment) for the desired trait in species B and transferring (inserting) it into the $\text{DNA}$ (chromosome) of species A. 
+
+[Image of Genetic Engineering using recombinant DNA]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">10. The diagram below shows a process that affects chromosomes during meiosis (Diagram shows crossing over). This process can be used to explain</div>
+            <ul class="options-list">
+                <li>(1) why some offspring are genetically identical to their parents</li>
+                <li>(2) the process of differentiation in offspring</li>
+                <li>(3) why some offspring physically resemble their parents</li>
+                <li>(4) the origin of new combinations of traits in offspring</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) the origin of new combinations of traits in offspring</div>
+            <div class="explanation">The diagram illustrates **crossing over**, a process in **meiosis** where homologous chromosomes exchange genetic material. This creates genetic recombination, which explains the **origin of new combinations of traits** (variation) in offspring. 
+
+[Image of Chromosomal Crossing Over in Meiosis]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">11. Which phrase, if placed in box X, would correctly complete the flowchart shown below?
+                $$\text{Exposed to sunlight} \rightarrow \text{Increased use of } \text{CO}_2 \rightarrow \text{X}$$
+            </div>
+            <ul class="options-list">
+                <li>(1) Increased use of starch in root cells</li>
+                <li>(2) Increased concentration of glucose in leaf cells</li>
+                <li>(3) Decreased ATP in root cells</li>
+                <li>(4) Decreased concentration of oxygen in leaf cells</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) Increased concentration of glucose in leaf cells</div>
+            <div class="explanation">Exposure to sunlight increases the rate of **photosynthesis**, which consumes $\text{CO}_2$ and produces **glucose** (sugar) and $\text{O}_2$. Therefore, the immediate result is an **increased concentration of glucose in leaf cells**.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">12. The diagram below represents levels of organization within a cell of a multicellular organism. (Diagram shows Cell $\rightarrow$ Nucleus $\rightarrow$ Chromosomes $\rightarrow$ Genes $\rightarrow$ X). The level represented by X is composed of</div>
+            <ul class="options-list">
+                <li>(1) four types of base subunits</li>
+                <li>(2) folded chains of glucose molecules</li>
+                <li>(3) twenty different kinds of amino acids</li>
+                <li>(4) complex, energy-rich inorganic molecules</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) four types of base subunits</div>
+            <div class="explanation">The hierarchy leads to the structure of $\text{DNA}$ ($\text{X}$), which is composed of nucleotides, each containing one of **four different nitrogenous bases**: Adenine ($\text{A}$), Guanine ($\text{G}$), Cytosine ($\text{C}$), and Thymine ($\text{T}$). 
+
+[Image of the DNA Double Helix structure]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">13. Scientists have discovered that the Oklahoma salamander, *Eurycea tynerensis*, develops into its adult form in streams where the streambeds are made of fine, tightly packed gravel. Salamanders living in streams with streambeds made of large, loosely packed gravel remain immature. This situation is an example of</div>
+            <ul class="options-list">
+                <li>(1) the production of gametes</li>
+                <li>(2) faulty genes found in aquatic organisms</li>
+                <li>(3) development influenced by the environment</li>
+                <li>(4) the production of new organisms by environmental engineering</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) development influenced by the environment</div>
+            <div class="explanation">The physical condition of the streambed (an **environmental factor**) dictates whether the salamander completes its **development** into an adult, illustrating that environment affects gene expression and phenotype.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">14. Which statement is best supported by the theory of evolution?</div>
+            <ul class="options-list">
+                <li>(1) Genetic alterations occur every time cell reproduction occurs.</li>
+                <li>(2) The fossil record provides samples of every organism that ever lived.</li>
+                <li>(3) Populations that have advantageous characteristics will increase in number.</li>
+                <li>(4) Few organisms survive when the environment remains the same.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) Populations that have advantageous characteristics will increase in number.</div>
+            <div class="explanation">This describes **natural selection**. Individuals with **advantageous characteristics** (adaptations) are more likely to survive, reproduce, and pass those traits on, leading to an increase in their population size over time.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">15. A chemical known as 5-bromouracil causes a mutation that results in the mismatching of molecular bases in DNA. The offspring of organisms exposed to 5-bromouracil can have mismatched DNA if the mutation occurs in</div>
+            <ul class="options-list">
+                <li>(1) the skin cells of the mother</li>
+                <li>(2) the gametes of either parent</li>
+                <li>(3) all the body cells of both parents</li>
+                <li>(4) only the nerve cells of the father</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) the gametes of either parent</div>
+            <div class="explanation">A mutation must be present in the **gametes** (sperm or egg) for it to be inherited and affect the **offspring**. Mutations in somatic (body) cells are not passed on.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">16. A species that lacks the variation necessary to adapt to a changing environment is more likely to</div>
+            <ul class="options-list">
+                <li>(1) develop many mutated cells</li>
+                <li>(2) become extinct over time</li>
+                <li>(3) begin to reproduce sexually</li>
+                <li>(4) develop resistance to diseases</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) become extinct over time</div>
+            <div class="explanation">**Genetic variation** is the raw material for adaptation and evolution. Without it, the species cannot cope with **changing environments** and is highly susceptible to **extinction**.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">17. A particular species of shark normally reproduces sexually. In captivity, it was found that a female could also reproduce asexually. One negative result from asexual reproduction is</div>
+            <ul class="options-list">
+                <li>(1) increased gene recombinations</li>
+                <li>(2) increased number of males produced</li>
+                <li>(3) decreased number of eggs used</li>
+                <li>(4) decreased biodiversity within the species</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) decreased biodiversity within the species</div>
+            <div class="explanation">**Asexual reproduction** produces genetically identical clones, leading to low **biodiversity** (variation). This makes the entire population vulnerable if conditions change or a new disease appears.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">18. Which situation involves a risk to a fetus due to the mother smoking during pregnancy?</div>
+            <ul class="options-list">
+                <li>(1) decreased digestive activity in the stomach of the fetus</li>
+                <li>(2) a decrease in the amount of oxygen in the ovary of the mother</li>
+                <li>(3) inhalation of secondhand smoke by the fetus</li>
+                <li>(4) toxins in the bloodstream of the mother</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) toxins in the bloodstream of the mother</div>
+            <div class="explanation">Harmful substances like nicotine and carbon monoxide enter the mother's **bloodstream** and are transferred across the placenta to the fetus, posing a direct risk. [Image showing the placental barrier and transfer of substances]</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">19. Drugs to reduce the risk of rejection are given to organ transplant patients because the donated organ contains</div>
+            <ul class="options-list">
+                <li>(1) foreign antigens</li>
+                <li>(2) foreign antibodies</li>
+                <li>(3) DNA molecules</li>
+                <li>(4) pathogenic microbes</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) foreign antigens</div>
+            <div class="explanation">The recipient's immune system identifies the surface molecules (**antigens**) on the donor organ cells as **foreign** (non-self) and launches an attack, known as rejection.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">20. A reproductive system is represented in the diagram below. (Diagram shows a human male reproductive system, structure A is the testis). If an injury occurred to the structure labeled A, the most likely result would be a problem with</div>
+            <ul class="options-list">
+                <li>(1) delivery of sperm</li>
+                <li>(2) production of gametes</li>
+                <li>(3) production of hormones</li>
+                <li>(4) excretion of urine</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) production of gametes</div>
+            <div class="explanation">Structure $\text{A}$ is the **testis**. Its primary function is the **production of gametes** (sperm) via meiosis and the production of testosterone (hormones). Both (2) and (3) are correct functions, but gamete production is the direct reproductive output.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">21. The leaves of a plant are dotted with openings known as stomata. When open, stomata allow the plant to exchange gases and allow moisture to evaporate, helping to draw water from the roots up into the plant. These activities help the plant to</div>
+            <ul class="options-list">
+                <li>(1) produce light energy</li>
+                <li>(2) maintain homeostasis</li>
+                <li>(3) decompose organic matter</li>
+                <li>(4) synthesize minerals</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) maintain homeostasis</div>
+            <div class="explanation">Regulating gas exchange and water loss through the stomata is essential for keeping the plant's internal conditions (like water balance and $\text{CO}_2$ concentration) within a stable, optimal range, which is the definition of **homeostasis**. 
+
+[Image of open and closed Stomata]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">22. A stable ecosystem is characterized by having</div>
+            <ul class="options-list">
+                <li>(1) predators that outnumber their prey</li>
+                <li>(2) a continual input of energy</li>
+                <li>(3) limited autotrophic nutrition</li>
+                <li>(4) no competition between species</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) a continual input of energy</div>
+            <div class="explanation">All ecosystems, especially stable ones, must have a **continual input of energy** (usually solar) to power the producers and sustain all trophic levels.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">23. The pedigree of Seattle Slew, a racehorse considered by some to be one of the fastest horses that ever lived, includes very fast horses on both his mother’s side and his father’s side. Seattle Slew most likely was a result of</div>
+            <ul class="options-list">
+                <li>(1) environmental selection</li>
+                <li>(2) alteration of DNA molecules</li>
+                <li>(3) selective breeding</li>
+                <li>(4) a sudden mutation</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) selective breeding</div>
+            <div class="explanation">**Selective breeding** (artificial selection) is the deliberate process by which humans choose organisms with desirable traits (speed) to reproduce, enhancing those traits in future generations.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">24. Changes in an ecosystem over a long period of time are shown in the diagram below. (Progression from Grasses $\rightarrow$ Shrubs $\rightarrow$ Trees). These changes will most likely lead to a</div>
+            <ul class="options-list">
+                <li>(1) stable ecosystem that can last for many years</li>
+                <li>(2) loss of heterotrophs that cannot be recovered</li>
+                <li>(3) long-term rise in environmental temperatures</li>
+                <li>(4) forest consisting of only producers and decomposers</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) stable ecosystem that can last for many years</div>
+            <div class="explanation">The diagram illustrates **ecological succession**, which naturally progresses toward a climax community (forest) that is relatively **stable** and persists for a long period. 
+
+[Image of the stages of ecological succession]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">25. Which situation indicates a serious organ system malfunction?</div>
+            <ul class="options-list">
+                <li>(1) The ovary releases estrogen, which quickly binds to cell receptors.</li>
+                <li>(2) Blood flow throughout the entire body is suddenly reduced.</li>
+                <li>(3) White blood cells release enzymes in response to the proteins on inhaled pollen.</li>
+                <li>(4) Mitochondria stop functioning in a unicellular organism exposed to pollutants.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) Blood flow throughout the entire body is suddenly reduced.</div>
+            <div class="explanation">A sudden, massive **reduction in blood flow** impacts the entire **circulatory system**, depriving all major organs of oxygen and nutrients, leading to systemic failure (e.g., severe shock).</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">26. Which pair of organisms would most likely compete for the same ecological niche?</div>
+            <ul class="options-list">
+                <li>(1) bacteria and fungi</li>
+                <li>(2) deer and wolf</li>
+                <li>(3) tree and fungi</li>
+                <li>(4) deer and bacteria</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) bacteria and fungi</div>
+            <div class="explanation">**Competition** is greatest between organisms occupying a similar ecological niche. Both **bacteria** and **fungi** are decomposers that compete for the same limiting resource: dead organic matter.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">27. Rabbits introduced into Australia over one hundred years ago have become a serious pest. Rabbit populations have increased so much that they have displaced many native species of herbivores. Which statement best explains the reason for their increased numbers?</div>
+            <ul class="options-list">
+                <li>(1) Rabbits have a high metabolic rate.</li>
+                <li>(2) There are few native predators of rabbits.</li>
+                <li>(3) Additional rabbit species have been introduced.</li>
+                <li>(4) There is an increase in rabbit competitors.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) There are few native predators of rabbits.</div>
+            <div class="explanation">In a new environment, invasive species often thrive because the natural control factors, such as **predators** and diseases, are absent or ineffective, allowing their population to increase unchecked.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">28. Which human activity would preserve finite resources?</div>
+            <ul class="options-list">
+                <li>(1) deforestation</li>
+                <li>(2) removing carnivores from a forest</li>
+                <li>(3) recycling aluminum</li>
+                <li>(4) heating homes with fossil fuels</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) recycling aluminum</div>
+            <div class="explanation">**Finite resources** are nonrenewable. **Recycling aluminum** reduces the need to mine new ore and saves the large amount of energy required for initial production, thereby preserving the resource.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">29. Abandoned railroad tracks are overgrown with weeds. Ten years later there are small aspen trees growing in the middle of the tracks. This change is an example of</div>
+            <ul class="options-list">
+                <li>(1) ecological succession</li>
+                <li>(2) biological evolution</li>
+                <li>(3) genetic variation</li>
+                <li>(4) heterotrophic nutrition</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) ecological succession</div>
+            <div class="explanation">The predictable change in plant species composition over time, from weeds to trees, is the definition of **ecological succession**.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">30. Which action would be least likely to harm endangered species?</div>
+            <ul class="options-list">
+                <li>(1) releasing more carbon dioxide into the atmosphere</li>
+                <li>(2) reducing the human population</li>
+                <li>(3) decreasing the amount of dissolved oxygen in the oceans</li>
+                <li>(4) reducing the thickness of the ozone layer</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) reducing the human population</div>
+            <div class="explanation">Since human activity (habitat loss, pollution) is the leading cause of species endangerment, reducing the **human population** (or its impact) is the action **least likely to harm** endangered species.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">31. The graph below represents the growth of bacteria cultured at three different temperatures over a period of 24 hours. (Graph shows growth curves for $18^\circ\text{C}$, $25^\circ\text{C}$, and $37^\circ\text{C}$). Which statement concerning the rate of cell division in the bacteria culture is correct?</div>
+            <ul class="options-list">
+                <li>(1) Cell division is most rapid at $37^\circ\text{C}$ between 6 and 8 hours after it began.</li>
+                <li>(2) Cell division is most rapid at $25^\circ\text{C}$ between 20 and 24 hours after it began.</li>
+                <li>(3) Cell division is most rapid at $18^\circ\text{C}$ between 4 and 8 hours after it began.</li>
+                <li>(4) Cell division occurs at the same rate no matter what the temperature.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) Cell division is most rapid at $37^\circ\text{C}$ between 6 and 8 hours after it began.</div>
+            <div class="explanation">The **rate of cell division** corresponds to the **steepest slope** on the growth curve. The $37^\circ\text{C}$ curve has the steepest slope (fastest increase) between 6 and 8 hours. 
+
+[Image of Bacterial Growth Curves vs. Temperature]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">32. A wet-mount slide preparation of a specimen is stained in order to</div>
+            <ul class="options-list">
+                <li>(1) eliminate some organelles</li>
+                <li>(2) make cell structures more visible</li>
+                <li>(3) use the high-power lens</li>
+                <li>(4) remove water from the slide</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) make cell structures more visible</div>
+            <div class="explanation">Biological **stains** (dyes) are used in microscopy to color specific cellular components, creating **contrast** and making **cell structures more visible** for observation.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">33. The diagram below represents a genetic engineering procedure (Diagram shows a human gene being inserted into a bacterial plasmid). Which set of terms correctly identifies the procedure shown in the diagram below and a substance produced by this procedure?</div>
+            <ul class="options-list">
+                <li>(1) selective breeding—growth hormone</li>
+                <li>(2) cloning—antibiotics</li>
+                <li>(3) genetic engineering—insulin</li>
+                <li>(4) replicating—glucose</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (3) genetic engineering—insulin</div>
+            <div class="explanation">The technique shown is **genetic engineering** (creating recombinant $\text{DNA}$). The gene inserted often codes for human **insulin**, which is then mass-produced by the bacteria.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">34. The diagram below represents structures found in a human female. (Diagram shows an ovary with a structure labeled $\text{X}$ being released). Which process results in the formation of structure X?</div>
+            <ul class="options-list">
+                <li>(1) mitosis</li>
+                <li>(2) meiosis</li>
+                <li>(3) recombination</li>
+                <li>(4) cloning</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) meiosis</div>
+            <div class="explanation">Structure $\text{X}$ is an **egg** (ovum). The formation of female gametes (eggs) occurs through **meiosis** in the ovary.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">35. The graph below shows changes in the stability of an ecosystem over a period of time. (Graph shows high stability, then a drop, followed by a gradual rise back toward stability). Which statement best describes the change in ecosystem stability shown in the graph?</div>
+            <ul class="options-list">
+                <li>(1) A stable ecosystem can be altered, then it can recover to a point of stability.</li>
+                <li>(2) An ecosystem remains unchanged as its stability decreases.</li>
+                <li>(3) The stability of an ecosystem remains unchanged but its biodiversity decreases.</li>
+                <li>(4) A stable ecosystem cannot recover after it is altered.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) A stable ecosystem can be altered, then it can recover to a point of stability.</div>
+            <div class="explanation">The graph clearly illustrates the ecosystem's **resilience**: it was disturbed (stability dropped) but was able to return to its original state of **stability** (recover).</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">36. Two interactions between organisms are shown in the table below. $\text{X}$ and $\text{Y}$ do not represent the same organisms in the two interactions.
+                <table>
+                    <tr><th></th><th>Organism $\text{X}$</th><th>Organism $\text{Y}$</th></tr>
+                    <tr><td>Interaction 1</td><td>predator</td><td>prey</td></tr>
+                    <tr><td>Interaction 2</td><td>parasite</td><td>host</td></tr>
+                </table>
+                Which statement best describes the relationship between organism $\text{X}$ and organism $\text{Y}$ in each interaction?
+            </div>
+            <ul class="options-list">
+                <li>(1) Organism $\text{X}$ is positively affected by the relationship and organism $\text{Y}$ is negatively affected.</li>
+                <li>(2) Organism $\text{X}$ is negatively affected by the relationship and organism $\text{Y}$ is positively affected.</li>
+                <li>(3) Both organisms are positively affected by the relationship.</li>
+                <li>(4) Both organisms are negatively affected by the relationship.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (1) Organism $\text{X}$ is positively affected by the relationship and organism $\text{Y}$ is negatively affected.</div>
+            <div class="explanation">Both predator/prey and parasite/host are (+/-) relationships. In both cases, $\text{X}$ benefits (positive) and $\text{Y}$ is harmed (negative).</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">37. The diagrams below illustrate types of asexual reproduction (Diagrams show budding in yeast and fission in an amoeba). Which statement correctly describes the offspring?</div>
+            <ul class="options-list">
+                <li>(1) They vary genetically from the parent.</li>
+                <li>(2) They are produced by the union of gametes.</li>
+                <li>(3) They obtain nourishment from a placenta.</li>
+                <li>(4) They result without the union of gametes.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) They result without the union of gametes.</div>
+            <div class="explanation">**Asexual reproduction** involves only one parent and does not require the fusion of sex cells (**gametes**).</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">38. (Table shows interviews where people express self-interest and a lack of concern about global warming). Which statement is best supported by these interviews?</div>
+            <ul class="options-list">
+                <li>(1) Many people are very aware of the possible effects of global warming.</li>
+                <li>(2) Many people care more about their personal comforts than about the possible effects of global warming.</li>
+                <li>(3) Many people are willing to sacrifice to reduce the possible effects of global warming.</li>
+                <li>(4) Many people are now taking action to reduce the possible effects of global warming.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) Many people care more about their personal comforts than about the possible effects of global warming.</div>
+            <div class="explanation">The interviewee prioritizes personal costs (taxes, big car, food bills) over the distant threat of global warming, supporting the idea that **personal comfort** is prioritized.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">39. (Diagram represents a pond food web). Which energy pyramid most accurately shows the energy relationships between three organisms in this food web?</div>
+            <ul class="options-list">
+                <li>(Pyramid 1: Algae $\rightarrow$ Bass $\rightarrow$ Bacteria)</li>
+                <li>(Pyramid 2: Snails $\rightarrow$ Protozoa $\rightarrow$ Catfish)</li>
+                <li>(Pyramid 3: Dead organisms $\rightarrow$ Crayfish $\rightarrow$ Pickerel)</li>
+                <li>(Pyramid 4: Algae $\rightarrow$ Protozoa $\rightarrow$ Catfish)</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) (Pyramid showing **Algae** $\rightarrow$ **Protozoa** $\rightarrow$ **Catfish**)</div>
+            <div class="explanation">An energy pyramid must follow the flow of energy: **Producer** $\rightarrow$ **Primary Consumer** $\rightarrow$ **Secondary/Tertiary Consumer**. **Algae** (Producer) are eaten by **Protozoa** (Primary Consumer), which are then eaten by **Catfish** (Secondary/Tertiary Consumer). 
+
+[Image of an aquatic food chain energy pyramid]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">40. Which statement best describes what will most likely happen if the amphipod population is removed from this food web?</div>
+            <ul class="options-list">
+                <li>(1) Population sizes of species at feeding levels both before and after amphipods will decrease.</li>
+                <li>(2) Population sizes of species at feeding levels both before and after amphipods will increase.</li>
+                <li>(3) Population sizes of species at feeding levels after amphipods will increase and before amphipods will decrease.</li>
+                <li>(4) Population sizes of species at feeding levels after amphipods will decrease and before amphipods will increase.</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) Population sizes of species at feeding levels after amphipods will decrease and before amphipods will increase.</div>
+            <div class="explanation">Organisms that eat amphipods (**after** in the chain: Catfish, etc.) will lose a food source and **decrease**. Organisms eaten by amphipods (**before** in the chain: Algae, Dead organisms) will face less predation and **increase**.</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">41. A biological process that occurs in both plants and animals is shown below.
+                $$\text{A} + \text{B} \xrightarrow{\text{C}} \text{ATP} + \text{D} + \text{H}_2\text{O}$$
+                Which row in the chart below identifies the lettered substances in this process?
+            </div>
+            <ul class="options-list">
+                <li>(1) $\text{A}=\text{O}_2$, $\text{B}=\text{CO}_2$, $\text{C}=\text{glucose}$, $\text{D}=\text{enzymes}$</li>
+                <li>(2) $\text{A}=\text{glucose}$, $\text{B}=\text{O}_2$, $\text{C}=\text{enzymes}$, $\text{D}=\text{CO}_2$</li>
+                <li>(3) $\text{A}=\text{enzymes}$, $\text{B}=\text{O}_2$, $\text{C}=\text{CO}_2$, $\text{D}=\text{glucose}$</li>
+                <li>(4) $\text{A}=\text{glucose}$, $\text{B}=\text{CO}_2$, $\text{C}=\text{enzymes}$, $\text{D}=\text{O}_2$</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) $\text{A}=\text{glucose}$, $\text{B}=\text{O}_2$, $\text{C}=\text{enzymes}$, $\text{D}=\text{CO}_2$</div>
+            <div class="explanation">The equation represents **cellular respiration**: 
+                $$\text{Glucose} + \text{Oxygen} \xrightarrow{\text{Enzymes}} \text{Carbon Dioxide} + \text{Water} + \text{ATP (Energy)}$$
+                Thus, $\text{A}$ and $\text{B}$ are $\text{Glucose}$ and $\text{O}_2$, $\text{C}$ is $\text{Enzymes}$, and $\text{D}$ is $\text{CO}_2$. 
+
+[Image of the Cellular Respiration chemical process]
+</div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">42. The graph below shows data on human population growth. (Graph shows an exponential increase in human population from 1650 to 2004). The trend shown on the graph would most likely result in</div>
+            <ul class="options-list">
+                <li>(1) a decreased demand for deforestation</li>
+                <li>(2) an increase in available freshwater</li>
+                <li>(3) a decrease in air pollution</li>
+                <li>(4) an increased demand for land use</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (4) an increased demand for land use</div>
+            <div class="explanation">Rapid human population growth demands more resources and space, leading directly to an **increased demand for land use** (e.g., housing, agriculture), often causing habitat loss. </div>
+        </div>
+
+        <hr>
+
+        <div class="question-block">
+            <div class="question-text">43. The diagram below represents the varying biodiversity in three ecosystems. (Ecosystem A shows high variety of different organisms). The level of biodiversity in ecosystem A is high because it has the</div>
+            <ul class="options-list">
+                <li>(1) least variety of energy levels</li>
+                <li>(2) greatest variety of genetic material</li>
+                <li>(3) greatest number of decomposers</li>
+                <li>(4) least number of ecological niches</li>
+            </ul>
+            <div class="correct-answer">Correct Option: (2) greatest variety of genetic material</div>
+            <div class="explanation">High **biodiversity** implies a large variety of species, and thus, the **greatest variety of genetic material** (genes) within and between those species, which makes the ecosystem more stable.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
